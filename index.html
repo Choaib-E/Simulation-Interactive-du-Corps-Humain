@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simulation Interactive du Corps Humain</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="header-content">
+            <h1 id="mainTitle">🫀 Simulation Interactive du Corps Humain</h1>
+            <div class="controls">
+                <button class="btn" id="darkModeBtn">🌙 <span id="darkModeText">Mode Sombre</span></button>
+                <button class="btn btn-secondary" id="langBtn">🌍 <span id="langText">EN</span></button>
+                <button class="btn btn-dark" id="animateBtn">▶️ <span id="animText">Animer</span></button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h2 id="heroTitle">Explorez le Corps Humain</h2>
+            <p id="heroDesc">Une plateforme éducative interactive pour découvrir l'anatomie, les organes et les systèmes biologiques de manière immersive et pédagogique.</p>
+            <button class="btn" onclick="document.querySelector('.canvas-section').scrollIntoView({behavior: 'smooth'})">
+                ⬇️ <span id="exploreText">Commencer l'exploration</span>
+            </button>
+        </div>
+    </section>
+
+    <!-- Canvas Section -->
+    <section class="canvas-section">
+        <div class="canvas-container">
+            <div class="canvas-header">
+                <h2 id="canvasTitle">Modèle Anatomique Interactif</h2>
+                <p id="canvasDesc">Cliquez sur un système pour l'explorer en détail</p>
+            </div>
+
+            <div class="canvas-wrapper">
+                <!-- Systems List -->
+                <div class="systems-list">
+                    <h3 id="systemsTitle">🧬 Systèmes</h3>
+                    <div class="system-item active" data-system="nervous">🧠 <span class="sys-name">Système Nerveux</span></div>
+                    <div class="system-item" data-system="cardio">❤️ <span class="sys-name">Système Cardiovasculaire</span></div>
+                    <div class="system-item" data-system="respiratory">🫁 <span class="sys-name">Système Respiratoire</span></div>
+                    <div class="system-item" data-system="digestive">🍽️ <span class="sys-name">Système Digestif</span></div>
+                    <div class="system-item" data-system="urinary">🫘 <span class="sys-name">Système Urinaire</span></div>
+                    <div class="system-item" data-system="skeletal">🦴 <span class="sys-name">Système Squelettique</span></div>
+                    <div class="system-item" data-system="immune">🦠 <span class="sys-name">Système Immunitaire</span></div>
+                </div>
+
+                <!-- Canvas -->
+                <div class="canvas-display">
+                    <canvas id="bodyCanvas"></canvas>
+                </div>
+
+                <!-- Info Panel -->
+                <div class="info-panel" id="infoPanel">
+                    <h3>Système Nerveux</h3>
+                    <p>Le système nerveux est le centre de contrôle du corps, responsable de la réception, du traitement et de la transmission des informations.</p>
+                    
+                    <div class="info-stat">
+                        <span>Vitesse signal</span>
+                        <strong>120 m/s</strong>
+                    </div>
+                    <div class="info-stat">
+                        <span>Neurones</span>
+                        <strong>86 milliards</strong>
+                    </div>
+                    <div class="info-stat">
+                        <span>Poids cerveau</span>
+                        <strong>1.4 kg</strong>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Systems Details -->
+    <section class="systems-section">
+        <div class="canvas-header">
+            <h2 id="detailsTitle">Systèmes du Corps Humain</h2>
+            <p id="detailsDesc">Découvrez en détail chaque système et ses fonctions</p>
+        </div>
+
+        <div class="systems-grid">
+            <!-- Nervous System -->
+            <div class="system-card">
+                <div class="icon">🧠</div>
+                <h3><span class="card-title" data-card="nervous">Système Nerveux</span></h3>
+                <p class="card-desc" data-card="nervous">Centre de contrôle et de communication du corps</p>
+                <ul>
+                    <li class="card-list-item" data-card="nervous" data-index="0">Cerveau - Traitement de l'information</li>
+                    <li class="card-list-item" data-card="nervous" data-index="1">Cervelet - Coordination motrice</li>
+                    <li class="card-list-item" data-card="nervous" data-index="2">Moelle épinière - Transmission nerveuse</li>
+                    <li class="card-list-item" data-card="nervous" data-index="3">Nerfs périphériques - Communication</li>
+                </ul>
+            </div>
+
+            <!-- Cardiovascular System -->
+            <div class="system-card">
+                <div class="icon">❤️</div>
+                <h3><span class="card-title" data-card="cardio">Système Cardiovasculaire</span></h3>
+                <p class="card-desc" data-card="cardio">Transport du sang, oxygène et nutriments</p>
+                <ul>
+                    <li class="card-list-item" data-card="cardio" data-index="0">Cœur - Pompe centrale (70 bpm)</li>
+                    <li class="card-list-item" data-card="cardio" data-index="1">Artères - Transport sang oxygéné</li>
+                    <li class="card-list-item" data-card="cardio" data-index="2">Veines - Retour sanguin</li>
+                    <li class="card-list-item" data-card="cardio" data-index="3">Capillaires - Échanges cellulaires</li>
+                </ul>
+            </div>
+
+            <!-- Respiratory System -->
+            <div class="system-card">
+                <div class="icon">🫁</div>
+                <h3><span class="card-title" data-card="respiratory">Système Respiratoire</span></h3>
+                <p class="card-desc" data-card="respiratory">Échanges gazeux et oxygénation du sang</p>
+                <ul>
+                    <li class="card-list-item" data-card="respiratory" data-index="0">Poumons - Échange O₂/CO₂</li>
+                    <li class="card-list-item" data-card="respiratory" data-index="1">Trachée - Conduit d'air</li>
+                    <li class="card-list-item" data-card="respiratory" data-index="2">Diaphragme - Muscle respiratoire</li>
+                    <li class="card-list-item" data-card="respiratory" data-index="3">Alvéoles - 300 millions d'unités</li>
+                </ul>
+            </div>
+
+            <!-- Digestive System -->
+            <div class="system-card">
+                <div class="icon">🍽️</div>
+                <h3><span class="card-title" data-card="digestive">Système Digestif</span></h3>
+                <p class="card-desc" data-card="digestive">Transformation et absorption des nutriments</p>
+                <ul>
+                    <li class="card-list-item" data-card="digestive" data-index="0">Estomac - Digestion chimique</li>
+                    <li class="card-list-item" data-card="digestive" data-index="1">Intestin grêle - Absorption (6m)</li>
+                    <li class="card-list-item" data-card="digestive" data-index="2">Foie - Détoxification</li>
+                    <li class="card-list-item" data-card="digestive" data-index="3">Pancréas - Enzymes digestives</li>
+                </ul>
+            </div>
+
+            <!-- Urinary System -->
+            <div class="system-card">
+                <div class="icon">🫘</div>
+                <h3><span class="card-title" data-card="urinary">Système Urinaire</span></h3>
+                <p class="card-desc" data-card="urinary">Filtration et élimination des déchets</p>
+                <ul>
+                    <li class="card-list-item" data-card="urinary" data-index="0">Reins - Filtration (180L/jour)</li>
+                    <li class="card-list-item" data-card="urinary" data-index="1">Vessie - Stockage urine</li>
+                    <li class="card-list-item" data-card="urinary" data-index="2">Uretères - Transport</li>
+                    <li class="card-list-item" data-card="urinary" data-index="3">Néphrons - 1 million par rein</li>
+                </ul>
+            </div>
+
+            <!-- Skeletal System -->
+            <div class="system-card">
+                <div class="icon">🦴</div>
+                <h3><span class="card-title" data-card="skeletal">Système Squelettique</span></h3>
+                <p class="card-desc" data-card="skeletal">Structure, protection et mouvement</p>
+                <ul>
+                    <li class="card-list-item" data-card="skeletal" data-index="0">Os - 206 chez l'adulte</li>
+                    <li class="card-list-item" data-card="skeletal" data-index="1">Articulations - Mobilité</li>
+                    <li class="card-list-item" data-card="skeletal" data-index="2">Moelle osseuse - Production sang</li>
+                    <li class="card-list-item" data-card="skeletal" data-index="3">Cartilages - Amortisseurs</li>
+                </ul>
+            </div>
+
+            <!-- Immune System -->
+            <div class="system-card">
+                <div class="icon">🦠</div>
+                <h3><span class="card-title" data-card="immune">Système Immunitaire</span></h3>
+                <p class="card-desc" data-card="immune">Défense contre les pathogènes</p>
+                <ul>
+                    <li class="card-list-item" data-card="immune" data-index="0">Globules blancs - Défenseurs</li>
+                    <li class="card-list-item" data-card="immune" data-index="1">Anticorps - Reconnaissance</li>
+                    <li class="card-list-item" data-card="immune" data-index="2">Lymphocytes - Mémoire immune</li>
+                    <li class="card-list-item" data-card="immune" data-index="3">Rate - Filtration sanguine</li>
+                </ul>
+            </div>
+
+            <!-- Muscular System -->
+            <div class="system-card">
+                <div class="icon">💪</div>
+                <h3><span class="card-title" data-card="muscular">Système Musculaire</span></h3>
+                <p class="card-desc" data-card="muscular">Mouvement et maintien postural</p>
+                <ul>
+                    <li class="card-list-item" data-card="muscular" data-index="0">Muscles squelettiques - 640+</li>
+                    <li class="card-list-item" data-card="muscular" data-index="1">Muscle cardiaque - Cœur</li>
+                    <li class="card-list-item" data-card="muscular" data-index="2">Muscles lisses - Organes</li>
+                    <li class="card-list-item" data-card="muscular" data-index="3">Contraction - ATP énergie</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Did You Know Section -->
+    <section class="did-you-know">
+        <div class="facts-container">
+            <h2 id="factsTitle">💡 Le Saviez-vous ?</h2>
+            <div class="facts-grid">
+                <div class="fact-card">
+                    <div class="emoji">🧠</div>
+                    <p class="fact-text" data-fact="0">Le cerveau humain contient environ <strong>86 milliards de neurones</strong> et consomme 20% de l'énergie totale du corps.</p>
+                </div>
+                <div class="fact-card">
+                    <div class="emoji">❤️</div>
+                    <p class="fact-text" data-fact="1">Le cœur bat environ <strong>100,000 fois par jour</strong>, pompant 7,500 litres de sang à travers 96,000 km de vaisseaux.</p>
+                </div>
+                <div class="fact-card">
+                    <div class="emoji">🦴</div>
+                    <p class="fact-text" data-fact="2">Les os sont <strong>5 fois plus résistants que l'acier</strong> de même densité, mais 4 fois plus légers.</p>
+                </div>
+                <div class="fact-card">
+                    <div class="emoji">🫁</div>
+                    <p class="fact-text" data-fact="3">Nous respirons environ <strong>20,000 fois par jour</strong>, traitant 11,000 litres d'air quotidiennement.</p>
+                </div>
+                <div class="fact-card">
+                    <div class="emoji">🧬</div>
+                    <p class="fact-text" data-fact="4">Notre ADN, si déplié, <strong>mesurerait 2 mètres</strong> mais tient dans un noyau de 6 micromètres.</p>
+                </div>
+                <div class="fact-card">
+                    <div class="emoji">💧</div>
+                    <p class="fact-text" data-fact="5">Le corps humain est composé de <strong>60% d'eau</strong>, soit environ 42 litres pour un adulte moyen.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <h3 class="footer-title" id="footerTitle">💼 Développeur du Projet</h3>
+            <div class="contact-info">
+                <div class="contact-item">
+                    <span class="icon">👤</span>
+                    <span>EL HACHIMI CHOAIB</span>
+                </div>
+                <div class="contact-item">
+                    <span class="icon">📧</span>
+                    <span>choaib.elhachimi.6@gmail.com</span>
+                </div>
+                <div class="contact-item">
+                    <span class="icon">📱</span>
+                    <span>0661585625</span>
+                </div>
+            </div>
+            <div class="copyright">
+                <p id="copyright1">© 2024 Simulation Interactive du Corps Humain</p>
+                <p id="copyright2">Projet éducatif - Sans finalité médicale ou diagnostique</p>
+            </div>
+        </div>
+    </footer>
+<script src="script.js"></script>
+</body>
+</html>
